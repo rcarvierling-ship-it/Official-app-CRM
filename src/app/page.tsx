@@ -20,12 +20,17 @@ export default async function HomePage() {
       {/* Nav */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-[#030712]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <span className="text-xl font-bold text-mint-400">The Official App</span>
-          <div className="flex gap-4">
-            <Link
-              href="/auth/sign-in"
-              className="text-sm font-medium text-slate-300 hover:text-mint-400 transition"
-            >
+          <Link href="/" className="text-xl font-bold text-mint-400">
+            The Official App
+          </Link>
+          <div className="flex items-center gap-6">
+            <Link href="/#features" className="text-sm font-medium text-slate-300 hover:text-mint-400 transition">
+              Features
+            </Link>
+            <Link href="/pricing" className="text-sm font-medium text-slate-300 hover:text-mint-400 transition">
+              Pricing
+            </Link>
+            <Link href="/auth/sign-in" className="text-sm font-medium text-slate-300 hover:text-mint-400 transition">
               Sign In
             </Link>
             <Link
@@ -70,7 +75,7 @@ export default async function HomePage() {
       <InteractiveScoreboard />
 
       {/* Features */}
-      <section className="border-t border-white/[0.06] px-4 py-24">
+      <section id="features" className="border-t border-white/[0.06] px-4 py-24 scroll-mt-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-bold text-white">
             Everything you need to run the show
@@ -78,6 +83,8 @@ export default async function HomePage() {
           <p className="mx-auto mt-4 max-w-2xl text-center text-slate-400">
             From scheduling to payroll, The Official App handles the complexity.
           </p>
+
+          {/* Featured cards */}
           <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
             {[
               {
@@ -111,6 +118,71 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+
+          {/* Full feature list */}
+          <div className="mt-24">
+            <h3 className="text-center text-xl font-semibold text-white">
+              Full feature list
+            </h3>
+            <div className="mx-auto mt-10 grid max-w-4xl gap-x-16 gap-y-6 text-slate-400 sm:grid-cols-2 md:grid-cols-3">
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Role-based onboarding (league, school, coach, official, scorekeeper, fan)</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Multi-tenant leagues & schools</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Venues, teams & game management</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Venue conflict detection</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Official availability (weekly + date overrides)</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Manual & auto-assign officials to games</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Replacement requests when officials cancel</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>In-app notifications & realtime updates</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Payroll CSV export for completed assignments</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Public schedules (shareable links)</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Stripe billing (Starter & Pro plans)</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>CRM-style dashboard by role</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Super admin panel</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-mint-500">•</span>
+                <span>Mobile-first design</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -123,27 +195,48 @@ export default async function HomePage() {
           <p className="mt-4 text-slate-400">
             Join leagues and schools already using The Official App.
           </p>
-          <Link
-            href="/auth/sign-up"
-            className="mt-8 inline-block rounded-xl bg-mint-500 px-8 py-4 text-lg font-semibold text-slate-950 transition hover:bg-mint-400"
-          >
-            Get started free
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/auth/sign-up"
+              className="rounded-xl bg-mint-500 px-8 py-4 text-lg font-semibold text-slate-950 transition hover:bg-mint-400"
+            >
+              Get started free
+            </Link>
+            <Link
+              href="/pricing"
+              className="rounded-xl border border-white/10 px-8 py-4 text-lg font-medium text-slate-200 transition hover:border-mint-500/50 hover:text-mint-400"
+            >
+              View pricing
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] px-4 py-8">
-        <div className="mx-auto max-w-6xl flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <span className="text-sm text-slate-500">© The Official App</span>
-          <div className="flex gap-6">
-            <Link href="/auth/sign-in" className="text-sm text-slate-500 hover:text-mint-400">
-              Sign In
+      <footer className="border-t border-white/[0.06] px-4 py-10">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+            <Link href="/" className="text-lg font-bold text-mint-400">
+              The Official App
             </Link>
-            <Link href="/auth/sign-up" className="text-sm text-slate-500 hover:text-mint-400">
-              Sign Up
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-6">
+              <Link href="/#features" className="text-sm text-slate-500 hover:text-mint-400 transition">
+                Features
+              </Link>
+              <Link href="/pricing" className="text-sm text-slate-500 hover:text-mint-400 transition">
+                Pricing
+              </Link>
+              <Link href="/auth/sign-in" className="text-sm text-slate-500 hover:text-mint-400 transition">
+                Sign In
+              </Link>
+              <Link href="/auth/sign-up" className="text-sm text-slate-500 hover:text-mint-400 transition">
+                Sign Up
+              </Link>
+            </div>
           </div>
+          <p className="mt-6 text-center text-sm text-slate-600 sm:text-left">
+            © {new Date().getFullYear()} The Official App. All rights reserved.
+          </p>
         </div>
       </footer>
     </div>

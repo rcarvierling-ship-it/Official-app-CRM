@@ -16,6 +16,7 @@ function isPublicRoute(pathname: string): boolean {
   return (
     PUBLIC_ROUTES.some((r) => pathname.startsWith(r)) ||
     pathname === "/" ||
+    pathname === "/pricing" ||
     pathname.startsWith("/public/")
   );
 }
