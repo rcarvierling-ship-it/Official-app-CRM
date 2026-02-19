@@ -33,7 +33,7 @@ export default function InteractiveScoreboard() {
           Tap to add points — see how games feel in real time
         </p>
 
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 shadow-2xl backdrop-blur-xl transition-shadow duration-300 hover:shadow-mint-500/5 hover:border-white/[0.12] sm:p-8">
           {/* Period & Time */}
           <div className="mb-6 flex items-center justify-between">
             <div className="rounded-lg bg-white/[0.04] px-4 py-2">
@@ -50,10 +50,10 @@ export default function InteractiveScoreboard() {
             {TEAMS.map((team, i) => (
               <div
                 key={i}
-                className={`flex cursor-pointer items-center justify-between rounded-xl border-2 p-4 transition-all ${
+                className={`flex cursor-pointer items-center justify-between rounded-xl border-2 p-4 transition-all duration-300 ${
                   lastScored === i
-                    ? "scale-[1.02] border-mint-500 bg-mint-500/10"
-                    : "border-white/[0.06] bg-white/[0.03] hover:border-white/[0.12]"
+                    ? "scale-[1.02] border-mint-500 bg-mint-500/10 shadow-lg shadow-mint-500/20"
+                    : "border-white/[0.06] bg-white/[0.03] hover:scale-[1.01] hover:border-white/[0.12] hover:bg-white/[0.05]"
                 }`}
                 onClick={() => addPoints(i, 2)}
               >

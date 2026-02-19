@@ -8,9 +8,6 @@ const PUBLIC_ROUTES = [
   "/config-error",
   "/public",
 ];
-const DASHBOARD_PREFIX = "/dashboard";
-const ADMIN_PREFIX = "/admin";
-const ONBOARDING = "/onboarding";
 
 function isPublicRoute(pathname: string): boolean {
   return (
@@ -21,7 +18,7 @@ function isPublicRoute(pathname: string): boolean {
   );
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   let response = NextResponse.next({
     request: { headers: request.headers },

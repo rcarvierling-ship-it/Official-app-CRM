@@ -3,8 +3,8 @@
 export default function LandingGraphics() {
   return (
     <>
-      {/* Base gradient mesh */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(94,234,212,0.08),transparent_50%)]" />
+      {/* Base gradient mesh - subtle pulse */}
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(94,234,212,0.08),transparent_50%)] animate-pulse-subtle" />
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_60%_40%_at_80%_50%,rgba(94,234,212,0.04),transparent_50%)]" />
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_50%_30%_at_20%_80%,rgba(45,212,191,0.05),transparent_50%)]" />
 
@@ -17,10 +17,10 @@ export default function LandingGraphics() {
         }}
       />
 
-      {/* Floating orbs - decorative */}
-      <div className="pointer-events-none fixed left-1/4 top-1/3 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint-500/5 blur-3xl" />
-      <div className="pointer-events-none fixed bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-mint-400/5 blur-3xl" />
-      <div className="pointer-events-none fixed right-1/3 top-2/3 h-48 w-48 rounded-full bg-mint-500/8 blur-2xl" />
+      {/* Floating orbs - subtle parallax motion */}
+      <div className="pointer-events-none fixed left-1/4 top-1/3 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint-500/5 blur-3xl animate-float" />
+      <div className="pointer-events-none fixed bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-mint-400/5 blur-3xl animate-float-slow" />
+      <div className="pointer-events-none fixed right-1/3 top-2/3 h-48 w-48 rounded-full bg-mint-500/8 blur-2xl animate-float" style={{ animationDelay: "2s" }} />
 
       {/* Abstract court lines - sports vibe */}
       <svg
@@ -85,15 +85,16 @@ export default function LandingGraphics() {
         </defs>
       </svg>
 
-      {/* Floating dots */}
+      {/* Floating dots - staggered fade for depth */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         {[...Array(20)].map((_, i) => (
           <div
             key={i}
-            className="absolute h-1 w-1 rounded-full bg-mint-400/30"
+            className="absolute h-1 w-1 rounded-full bg-mint-400/30 animate-fade-in"
             style={{
               left: `${(i * 7 + 10) % 100}%`,
               top: `${(i * 13 + 20) % 100}%`,
+              animationDelay: `${i * 80}ms`,
             }}
           />
         ))}
